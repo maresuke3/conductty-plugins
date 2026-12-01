@@ -102,6 +102,7 @@ jobs:
           mkdir -p "dist/${STAGE}"
           cp "target/${{ matrix.target }}/release/conductty-plugin-github" "dist/${STAGE}/"
           cp "target/${{ matrix.target }}/release/conductty-plugin-docs" "dist/${STAGE}/"
+          cp "target/${{ matrix.target }}/release/conductty-plugin-calendar" "dist/${STAGE}/"
           cp README.md "dist/${STAGE}/"
           tar -C dist -czf "dist/${STAGE}.tar.gz" "${STAGE}"
 
@@ -114,6 +115,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "dist/$stage" | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/conductty-plugin-github.exe" "dist/$stage/"
           Copy-Item "target/${{ matrix.target }}/release/conductty-plugin-docs.exe" "dist/$stage/"
+          Copy-Item "target/${{ matrix.target }}/release/conductty-plugin-calendar.exe" "dist/$stage/"
           Copy-Item "README.md" "dist/$stage/"
           Compress-Archive -Path "dist/$stage/*" -DestinationPath "dist/$stage.zip" -Force
 
