@@ -60,7 +60,7 @@ dependencies = [
 
 [[package]]
 name = "conductty-plugin-calendar"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "chrono",
  "serde",
@@ -70,7 +70,7 @@ dependencies = [
 
 [[package]]
 name = "conductty-plugin-docs"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -78,11 +78,27 @@ dependencies = [
 
 [[package]]
 name = "conductty-plugin-github"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "conductty-plugin-review"
+version = "0.3.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "conductty-plugin-sessions"
+version = "0.3.0"
+dependencies = [
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

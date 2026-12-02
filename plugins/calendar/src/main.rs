@@ -437,7 +437,24 @@ async fn refresh_google_token_if_needed(
     }
     let token_path = expand_tilde(&cfg.token_path);
     if let Ok(json) = serde_json::to_string_pretty(token) {
-        let _ = fs::write(token_path, json);
+        #[cfg(unix)]
+        {
+            use std::io::Write;
+            use std::os::unix::fs::OpenOptionsExt;
+            if let Ok(mut f) = fs::OpenOptions::new()
+                .create(true)
+                .write(true)
+                .truncate(true)
+                .mode(0o600)
+                .open(&token_path)
+            {
+                let _ = f.write_all(json.as_bytes());
+            }
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = fs::write(token_path, json);
+        }
     }
     Ok(())
 }
@@ -658,7 +675,7 @@ fn build_calendar_view(mut events: Vec<CalendarEvent>, cfg: &CalendarPluginConfi
 #[tokio::main]
 async fn main() {
     let mut input = String::new();
-    let _ = std::io::stdin().read_to_string(&mut input);
+    let _ = std::io::stdin().take(64 * 1024).read_to_string(&mut input);
     let req: PluginRequest = if input.trim().is_empty() {
         PluginRequest::default()
     } else {
